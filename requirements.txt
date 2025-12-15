@@ -1,0 +1,7 @@
+mysql-connector-python~=9.0.0
+structlog~=24.4.0
+aiogram~=3.13.1
+python-jose~=3.3.0
+requests~=2.32.3
+qrcode~=8.0
+uvloop
