@@ -21,7 +21,7 @@ logger = structlog.get_logger()
 # Declare handlers
 @router.message(lambda message: not is_user_registered(message.from_user.id))
 async def not_registered_handler(message: Message, l10n: FluentLocalization):
-    add_new_user(message.from_user.id, message.from_user.username, message.from_user.full_name)
+    add_new_user(message.from_user)
     await message.answer(l10n.format_value("no-registration-msg"))
 
 
@@ -35,8 +35,11 @@ async def cmd_start_handler(message: Message, l10n: FluentLocalization):
 @router.message(lambda message: is_user_registered(message.from_user.id) and
                                 message.text == locale.format_value("show-my-info-btn"))
 async def show_my_info_handler(message: Message, l10n: FluentLocalization):
-    await message.answer(get_my_info_msg(message.from_user.id, l10n, False, True),
-                         reply_markup=get_main_kb_after_draw())
+    eljur_info = await get_eljur_info(message.from_user.id)
+    await message.answer(
+        get_my_info_msg(message.from_user.id, l10n, draw_was_held=True, eljur_info=eljur_info),
+        reply_markup=get_main_kb_after_draw(),
+    )
 
 
 @router.message(lambda message: is_user_registered(message.from_user.id) and

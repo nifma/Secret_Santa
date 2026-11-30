@@ -1,6 +1,7 @@
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
+
+from db import get_secret_info
 from fluent_loader import get_fluent_localization
-from utils import *
 
 locale = get_fluent_localization()
 

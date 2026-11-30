@@ -59,7 +59,7 @@ async def mailing_handler(message: Message, l10n: FluentLocalization):
                 success_users_num -= 1
                 err_msg_text = (l10n.format_value("mailing-exact-user-error-msg").replace("{id}", str(user[0])) +
                                 "\n" + str(e))
-                await message.reply(err_msg_text)
+                print(err_msg_text)
 
         await message.reply(l10n.format_value("mailing-end-msg")
                             .replace("{all_users}", str(len(users_for_mailing)))

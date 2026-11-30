@@ -4,7 +4,7 @@ from os import environ
 from tomllib import load
 from typing import Type, TypeVar
 
-from pydantic import BaseModel, SecretStr, field_validator
+from pydantic import BaseModel, ConfigDict, SecretStr, field_validator
 
 ConfigType = TypeVar("ConfigType", bound=BaseModel)
 
@@ -15,9 +15,19 @@ class LogRenderer(StrEnum):
 
 
 class BotConfig(BaseModel):
+    model_config = ConfigDict(hide_input_in_errors=True)
+
     token: SecretStr
+    JWT_TOKEN: SecretStr
     owners: list
     draw_was_held: bool
+
+    @field_validator("JWT_TOKEN")
+    @classmethod
+    def validate_jwt_token(cls, value: SecretStr) -> SecretStr:
+        if not value.get_secret_value().strip():
+            raise ValueError("JWT_TOKEN must not be empty")
+        return value
 
 
 class LogConfig(BaseModel):

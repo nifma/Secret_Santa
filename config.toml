@@ -1,4 +1,6 @@
 [bot]
+# Set the JWT signing key in the local configuration.
+JWT_TOKEN = ""
 # Bot token
 token = ""
 

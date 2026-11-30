@@ -1,5 +1,5 @@
 from mysql.connector import Error, pooling
-from config_reader import *
+from config_reader import DatabaseConfig, get_config
 
 
 def create_pool():
@@ -50,6 +50,13 @@ def fetch_query(pool, query, arguments=None):
     finally:
         if connection:
             connection.close()
+
+
+def get_secret_info(tg_id: int):
+    res = fetch_query(conn_pool, "SELECT * FROM secret WHERE tg_id = %s", [tg_id])
+    if len(res) == 0:
+        return None
+    return res[0]
 
 
 conn_pool = create_pool()
